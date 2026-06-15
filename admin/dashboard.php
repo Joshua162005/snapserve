@@ -27,6 +27,20 @@ if (file_exists($dataFile)) {
         $obj = json_decode($line, true);
         if (is_array($obj)) $requests[] = $obj;
     }
+    $requests = array_reverse($requests); // newest first
+}
+
+// Format HH:MM or HH:MM am/pm → 12-hour display
+function fmt_time(string $t): string {
+    $t = trim($t);
+    if ($t === '') return '—';
+    // Strip am/pm suffix, parse hours/minutes
+    preg_match('/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i', $t, $m);
+    if (!$m) return htmlspecialchars($t);
+    $h = (int)$m[1]; $min = $m[2]; $suffix = strtolower($m[3] ?? '');
+    if ($suffix === '') $suffix = $h >= 12 ? 'pm' : 'am';
+    $h12 = $h % 12 ?: 12;
+    return sprintf('%d:%s %s', $h12, $min, strtoupper($suffix));
 }
 ?>
 <!doctype html>
@@ -59,17 +73,35 @@ if (file_exists($dataFile)) {
           <p class="muted">No demo requests yet.</p>
         <?php else: ?>
           <table class="table">
-            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Restaurant</th><th>Visit Date</th><th>Preferred Time</th><th>Received</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Restaurant</th>
+                <th>Visit Date</th>
+                <th>Preferred Time</th>
+                <th>Received</th>
+              </tr>
+            </thead>
             <tbody>
             <?php foreach ($requests as $r): ?>
               <tr>
                 <td><?php echo htmlspecialchars($r['name'] ?? ''); ?></td>
                 <td><?php echo htmlspecialchars($r['email'] ?? ''); ?></td>
-                <td><?php echo htmlspecialchars($r['phone'] ?? ''); ?></td>
+                <td><?php echo htmlspecialchars($r['phone'] ?? '—'); ?></td>
                 <td><?php echo htmlspecialchars($r['restaurant'] ?? ''); ?></td>
-                <td><?php echo htmlspecialchars($r['schedule_date'] ?? ''); ?></td>
-                <td><?php echo htmlspecialchars($r['schedule_time'] ?? ''); ?></td>
-                <td class="small"><?php echo htmlspecialchars($r['createdAt'] ?? ''); ?></td>
+                <td><?php echo htmlspecialchars($r['schedule_date'] ?? '—'); ?></td>
+                <td><?php echo fmt_time($r['schedule_time'] ?? ''); ?></td>
+                <td class="small"><?php
+                  $dt = $r['createdAt'] ?? '';
+                  if ($dt) {
+                    try {
+                      $d = new DateTime($dt);
+                      echo htmlspecialchars($d->format('M j, Y g:i A'));
+                    } catch (Exception $e) { echo htmlspecialchars($dt); }
+                  }
+                ?></td>
               </tr>
             <?php endforeach; ?>
             </tbody>
