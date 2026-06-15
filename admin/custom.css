@@ -1,0 +1,109 @@
+/* custom.css – overrides for SnapServe admin dashboard */
+
+/* Import Inter font (already imported in style.css) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Light theme defaults */
+  --bg: #f8fafc; /* light background */
+  --surface: #ffffff; /* card surface */
+  --surface-soft: #f0f3f5; /* subtle surface */
+  --border: #e2e8f0; /* light border */
+  --text: #1e293b; /* dark text */
+  --muted: #64748b; /* muted text */
+  --accent: #4A90E2; /* user chosen accent */
+  --accent-dark: #2c6ea5; /* darker accent for hover */
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark mode overrides – applied when .dark class is present on <html> */
+.dark {
+  --bg: #0b1220;
+  --surface: rgba(15, 23, 42, 0.95);
+  --surface-soft: rgba(15, 23, 42, 0.82);
+  --border: rgba(148, 163, 184, 0.16);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0f172a;
+  --shadow: 0 30px 80px rgba(2, 12, 27, 0.35);
+}
+
+/* Global resets (inherit from base style.css) */
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Card styling – glassmorphism */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 32px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Button enhancements */
+button,
+ a.btn {
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover,
+ a.btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+/* Outline button */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Table styling */
+.table th {
+  color: var(--muted);
+}
+
+.table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Topbar layout tweaks */
+.topbar {
+  margin-bottom: 24px;
+}
+
+/* Theme toggle button */
+#themeToggle {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#themeToggle:hover {
+  background: var(--accent-dark);
+}

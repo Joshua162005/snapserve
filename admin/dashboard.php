@@ -50,6 +50,7 @@ function fmt_time(string $t): string {
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Admin Dashboard — SnapServe</title>
     <link href="/snapserve/admin/style.css" rel="stylesheet">
+<link href="/snapserve/admin/custom.css" rel="stylesheet">
   </head>
   <body>
     <div class="card">
@@ -59,6 +60,7 @@ function fmt_time(string $t): string {
         </div>
         <div class="actions">
           <a class="logout" href="./logout.php">Sign out</a>
+<button class="btn-toggle" id="themeToggle">Toggle Theme</button>
         </div>
       </div>
 
@@ -114,5 +116,6 @@ function fmt_time(string $t): string {
         <p class="muted">Simple content editing is not implemented in this initial version. You can view or export demo requests and update static assets directly on the server.</p>
       </div>
     </div>
-  </body>
+  <script src="/snapserve/admin/theme.js"></script>
+</body>
 </html>
